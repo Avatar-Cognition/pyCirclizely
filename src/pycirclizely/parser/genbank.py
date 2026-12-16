@@ -7,7 +7,7 @@ import zipfile
 from collections import defaultdict
 from io import StringIO, TextIOWrapper
 from pathlib import Path
-from typing import TYPE_CHECKING, Optional, Union
+from typing import TYPE_CHECKING, Optional, Union, reveal_type
 
 import numpy as np
 from Bio import SeqIO, SeqUtils
@@ -143,8 +143,9 @@ class Genbank:
         # Initialize GC skew array and compute
         gc_skew_list = np.empty(len(pos_list), dtype=np.float64)
         for i, pos in enumerate(pos_list):
-            start = max(0, pos - window_size // 2)
-            end = min(len(seq), pos + window_size // 2)
+            reveal_type(pos)
+            start = max(0, int(pos) - window_size // 2)
+            end = min(len(seq), int(pos) + window_size // 2)
             subseq = seq[start:end]
 
             g = subseq.count("G") + subseq.count("g")
